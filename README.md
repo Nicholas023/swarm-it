@@ -1,72 +1,87 @@
-# Swarm It！ 使用说明
+# Swarm It！🐝🔥
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Vibe](https://img.shields.io/badge/Vibe-xQc_Swarm_Mode-ff4500.svg)](#)
+[![Token Budget](https://img.shields.io/badge/Token_Budget-WHAT_IS_THAT%3F-brightgreen.svg)](#)
 
-Swarm It！ 是给 DeepSeek Harness（DSH）用的一项并行执行技能（skill）：它把一项任务拆成可并行的部分，在运行时允许的范围内组织多个 agent（智能体）协作，再由主 agent（lead）整合并验证结果。它不是独立程序，也不新增命令行工具。
+> 致敬人类历史上最伟大的第一性原理 Vibe Coding：**别问，给我 fucking swarm it。**
 
-GitHub 仓库：<https://github.com/Nicholas023/swarm-it>
+**Swarm It！** 是一个给 **DeepSeek Harness（DSH）** 用的“赛博包工头”技能。
+它的核心哲学只有六个字：**别排队，直接干。**
 
-## 名称与标识符
+别跟老子扯什么“实施计划 1.0”，也别心疼那几个破 Token。把能拆的活全拆碎，把能摇的人全摇来，一拥而上，干完拿真家伙验货——**行就是行，不行继续摇人按在地上摩擦到行为止。**
 
-- **展示名**：`Swarm It！`，用于标题、交流与推荐写法。
-- **DSH skill 名 / 目录名**：`swarm-it`。DSH 要求 skill 的 `name` 为 kebab-case（只能由小写字母、数字和连字符组成，不能包含空格或感叹号）；因此 `SKILL.md` 的 frontmatter 使用 `name: swarm-it`，界面里的显式调用名也是 `/swarm-it`。
+GitHub：<https://github.com/Nicholas023/swarm-it>
 
-## 作用与触发
+---
 
-当你要以**最大并行度 / 蜂群式并行执行**一项任务，或直接调用、加载、引用 `swarm-it` 时使用。技能被触发后要求 agent **立即执行**：不先反问“要不要现在开始”，也不需要你先写一份并发计划、角色表或 worker 简报；只有遇到真实阻塞时才提问。
+## 📜 圣经出处：xQc 的“发兵”名场面
 
-它仍然受 DSH 的权限、沙箱、审批与模型限制约束（见[关键设计约定](#关键设计约定)）。
+2026 年 12 月，顶流主播 xQc 在直播里用 Claude Code 和 OpenAI Codex 写 Roblox 游戏。写着写着遇到满屏 Bug，正常人开始看报错日志，而我们的天选指挥官直接对着麦克风开启了**“虫群模式（Swarm）”**：无视数千美元的 API 账单，无视快被几十个 Roblox 窗口卡冒烟的顶配 PC，只管对着 AI 狂喊“摇人！全给我上！”
 
-## 包内容
+以下是传世圣经语录（建议朗读并背诵）：
 
-```text
-swarm-it/（本仓库根目录）
-├── SKILL.md
-├── README.md
-├── LICENSE
-├── .gitignore
-└── references/
-    ├── worker-brief.md
-    ├── coordination.md
-    └── verification.md
-```
+> **“Swarm it!”**
+> —— 翻译：**给我上蜂群！**（一切罪恶与爽感的万恶之源）
 
-| 文件 | 作用 |
-| --- | --- |
-| `SKILL.md` | 技能入口与元数据：名称、触发条件，以及从立即开干、容量内派工到并行验证、修复与最终报告的执行规程。 |
-| `README.md` | 本说明：面向人的安装、用法、设计边界与自检清单。 |
-| `LICENSE` | MIT 开源许可证。 |
-| `references/worker-brief.md` | 给 lead 的 worker 简报参考：必填字段、四类可复制模板（实现、只读调查、审查验证、缺陷修复）、`subagent` / `subagent_fork` 选型与写权边界。 |
-| `references/coordination.md` | 供 lead 使用的并发协调参考：共享任务账本、实时容量调度与补位、消息与中断、防冲突和共享资源约定、异常恢复与收尾清单。 |
-| `references/verification.md` | 验证与并发修复参考：冻结候选、并行验证与证据要求、按根因分簇的独占修复与独立复验。 |
+> **“At this point, I've been living long enough, I don't give a crap if it crashes my PC, swarm everything to the maximum capacity! Fix the goddamn game!”**
+> —— 翻译：**老子这辈子活够本了，管它会不会把电脑干死机，所有东西给我按最大容量铺满！把这该死的游戏给老子修好！**
 
-## 安装
+> **“If it's expensive, so be it. I'm rich. Spawn the swarms until they break.”**
+> —— 翻译：**贵就贵吧，老子有钱。无限给老子生小弟，生到系统当场罢工为止！**
 
-本仓库根目录就是可安装的 skill 包；仓库名与 `SKILL.md` 中的 `name` 都是 `swarm-it`。安装不需要运行脚本或改动其他文件，目标 skills 目录不存在时先创建它。安装后入口必须是技能根目录顶层的 `swarm-it/SKILL.md`。
+> **“Swarm until there's no water left in the pond.”**
+> —— 翻译：**往死里 Swarm，直到把池塘里的水彻底抽干！**
 
-### 项目级（推荐）
+> **“EVERY 'SWARM' FEELS LIKE IM SENDING PEOPLE TO WAR. WHY DOES IT FEEL SO GOOD?”**
+> —— 翻译：**每次喊出“SWARM”都像在派千军万马上战场。为什么这种感觉这么他妈爽？！**
 
-在项目根目录执行。Git Bash / shell：
+从那一刻起，**Swarm** 不再是一个单词，而是一种精神状态：**拒绝单线程磨洋工，拒绝省钱式降智，只要还有并发名额，就往死里摇人。**
+
+---
+
+## ⚔️ 我们的四条“军规”（人话版）
+
+为了防止真像 xQc 那样把自家代码库炸成一锅粥，我们把疯癫留给了口号，把严谨留给了后台（`SKILL.md`）：
+
+1. **见怪就开团，名额直接拉满**
+   只要你喊一声 `/swarm-it`，主 AI（Lead）绝不跟你废话问“请问是否确认开始？”。它会第一时间看一眼 DSH 池子里还能塞几个小弟（`list_agents`），然后把活拆成最小块，**一秒钟全踢出去干活**。空出一个位置补一个，绝不让算力闲着。
+2. **穷家富路，小弟必须吃饱**
+   绝不为了省那点上下文 Token 就给小弟发个“太长不看版摘要”。源码、需求、验收标准整份往小弟脸上拍，让它们自己深度思考、独立推理——**要的就是全盛状态，不要残血凑数。**
+3. **画好地盘，不许抢同一把铲子**
+   xQc 翻车是因为十几个 AI 同时改同一个文件，改完互相覆盖当场去世。在这里，**一文件一写者**，每个人划好自己的责任田，谁也不许越界顺手牵羊；公共配置和最终汇总由大队长统一收口。
+4. **打完不许吹牛，拿测试结果说话**
+   活干完了？代码冻结！立刻摇一帮冷血无情的“质检员”（测试、Code Review、边界找茬）同时进场挑刺。抓出 Bug 就按地盘并发修，修完再找**另一个**质检员复验（绝不许自己给自己盖“合格章”）。**拿不出终端跑通的证据，谁也别想下班。**
+
+---
+
+## 📦 把军团领回家（安装）
+
+没依赖，没脚本，纯绿色文件夹，直接往 DSH 的 `skills` 目录里一扔就行（**注意：别套娃，保证 `<技能根>/swarm-it/SKILL.md` 这层路径是对的**）。
+
+### 扔进当前项目（推荐，随用随走）
+
+Git Bash / Linux / macOS：
 
 ```bash
 mkdir -p .dsh/skills
 git clone https://github.com/Nicholas023/swarm-it.git .dsh/skills/swarm-it
 ```
 
-PowerShell：
+Windows PowerShell：
 
 ```powershell
-New-Item -ItemType Directory -Force .dsh\skills | Out-Null
-git clone https://github.com/Nicholas023/swarm-it.git .dsh\skills\swarm-it
+New-Item -ItemType Directory -Force .dsh/skills | Out-Null
+git clone https://github.com/Nicholas023/swarm-it.git .dsh/skills/swarm-it
 ```
 
-- **项目根**：最近的、包含 `.git` 的祖先目录；找不到 `.git` 时使用当前工作目录（cwd）。
-- 安装后的入口应为 `<项目根>/.dsh/skills/swarm-it/SKILL.md`，**不要多套一层**（避免出现 `.../skills/swarm-it/swarm-it/SKILL.md`）。
-- 更新时在 `.dsh/skills/swarm-it` 内执行 `git pull --ff-only`。
+- 项目根 = 最近的、包含 `.git` 的祖先目录；没有 `.git` 就按当前 cwd。
+- 装好后入口应该是 `<项目根>/.dsh/skills/swarm-it/SKILL.md`，不是 `.../swarm-it/swarm-it/SKILL.md`。
+- 想更新：进入 `.dsh/skills/swarm-it` 跑 `git pull --ff-only`。
 
-### 用户级
+### 装到用户级（所有项目都能喊）
 
-Git Bash / shell：
+Git Bash / Linux / macOS：
 
 ```bash
 mkdir -p ~/.dsh/skills
@@ -76,89 +91,73 @@ git clone https://github.com/Nicholas023/swarm-it.git ~/.dsh/skills/swarm-it
 Windows PowerShell：
 
 ```powershell
-New-Item -ItemType Directory -Force "$HOME\.dsh\skills" | Out-Null
-git clone https://github.com/Nicholas023/swarm-it.git "$HOME\.dsh\skills\swarm-it"
+New-Item -ItemType Directory -Force "$HOME/.dsh/skills" | Out-Null
+git clone https://github.com/Nicholas023/swarm-it.git "$HOME/.dsh/skills/swarm-it"
 ```
 
-若部署设置了 `DSH_HOME`，用户级 skill 根目录对应该变量下的 `skills/`。
+如果设置了 `DSH_HOME`，用户级根目录就是该变量下的 `skills/`。不想 clone 也可以去 GitHub 点 **Code → Download ZIP**，解压后把整个包放进 `<技能根>/swarm-it/`。
 
-也可以在 GitHub 页面选择 **Code → Download ZIP**，解压后把仓库中的 `SKILL.md`、`README.md`、`LICENSE` 与 `references/` 放到 `<技能根>/swarm-it/`，并确认 `<技能根>/swarm-it/SKILL.md` 存在。
+### 装完确认 DSH 有没有看见
 
-### 发现、优先级与刷新
+- **谁优先**：项目级 `project-dsh`（rank 100）压过用户级 `user-dsh`（rank 400），数字越小越优先。
+- **只认一层**：DSH 只认 skills 根目录顶层的 `<name>/SKILL.md` 或扁平 `<name>.md`，不会递归翻包；套娃目录直接隐身。
+- **刷新**：watcher 通常会在下一次目录刷新时让新 skill 现身。还没看见？先检查路径和文件名，再重新加载页面或开新会话，别急着重启献祭进程。
 
-- **同名优先级**：项目级 `project-dsh`（rank 100）优先于用户级 `user-dsh`（rank 400）——rank 数值越小优先级越高；同一名称同时存在时，项目级版本胜出。
-- **不递归发现**：DSH 本地 skill 只识别 skills 根目录顶层的 `<name>/SKILL.md`（以及扁平的 `<name>.md`），不会递归搜索嵌套包。目录层级、目录名、`SKILL.md` 文件名和 frontmatter 都要正确。
-- **刷新**：watcher 会在下一次目录刷新时使新增的 skill 可见。若当前会话还没看到 `swarm-it`，先核对上面的路径与文件名；仍未出现时，重新加载页面或开始新会话再试。不要把重启 DSH 当成必做步骤。
+---
 
-## 用法
+## 🚀 开团指南：怎么喊、怎么验
 
-直接说出任务，并显式调用技能。最直接的写法是 `/swarm-it 任务…`：
+最直接的开团口令：
 
 ```text
 /swarm-it 任务…
 ```
 
-示例（一两句即可）：
+嘴替示例：
 
 ```text
-/swarm-it 把这个仓库的导出模块拆成 CSV 与 JSON 两条路径并行实现，保持现有接口兼容，补齐测试并给出验证结果。
+/swarm-it 把这个满屏 Bug 的游戏修好：按模块拆到最细，能并行的全部铺开，测试和审查同时上，修到有证据地通过。
 ```
 
 ```text
-/swarm-it 以最大并行度调研这三个缓存方案，分别查证一致性、运维成本与适用场景，汇总依据后给出推荐。
+/swarm-it 把这仓库的导出模块拆成 CSV 和 JSON 两条路径并行实现，接口不许炸，测试补齐，拿验证结果说话。
 ```
 
-你也可以用自然语言点名（例如“用 Swarm It！以最大并行度完成下面这件事”），或让模型按技能描述和你的点名加载 `swarm-it`。需要说明的是：
+```text
+/swarm-it 以最大并行度调研这三个缓存方案，分别查证一致性、运维成本和适用场景，最后给推荐和依据。
+```
 
-- **用户侧**可以直接输入 `/swarm-it` 调用技能；`Swarm It！` 只是展示名，不是调用名。
-- **模型侧**的加载入口是 DSH 的 `skill` 工具，技能名为 `swarm-it`；是否在合适的任务上主动加载，取决于当前会话可见的技能目录与模型路由。
-- 无论从哪一侧进入，你都不需要自己写并发计划或分配 worker；加载后由主 agent 负责拆分、派工、汇总、验证与交付。
+用户侧直接输入 `/swarm-it`，模型侧通过 DSH 的 `skill` 工具加载 `swarm-it`。`Swarm It！` 是展示名，`/swarm-it` 是调用名——喊口号和按开关是两回事。
 
-### 四项原则
+加载后，主 AI（Lead）会直接开始找活、拆活、派活；它不会先问“要不要开始”（除非真的缺关键信息，或者权限、审批、沙箱把它拦住了）。你也不用先写并发计划或 worker 名单。
 
-技能会按以下四项原则执行：
+## 🧾 技术边界：梗很疯，账要清
 
-1. **立即开干，真实容量内一次发满**：加载后不问确认，先拆出尽可能多的独立、最小可验证单元；用 `list_agents({})` 读取实时 `running` / `limit`，把就绪且写域不冲突的单元在同一轮并行派出（`subagent` / `subagent_fork`，以当前会话实际提供的委派工具为准），名额满了就留在就绪队列，收到完成通知后立即补位。派工后 lead 继续做不冲突的有效工作，只剩等待时结束本轮，不靠 sleep 或轮询等结果。
-2. **完整任务包，不省必要投入（“无限预算”）**：不省必要上下文、阅读与推理；`subagent` 不继承历史，简报必须自包含，`subagent_fork` 只继承已完成对话，仍需补本轮增量与关键事实。“无限预算”只是不省必要投入的通俗说法，必要上下文仍是有限资源；不绕过系统或用户的权限与指令，也不越过审批、沙箱或模型硬限制。
-3. **一文件一写者，独占写边界**：文件或模块级互斥；锁文件、清单、注册表、最终报告等共享资源只由 lead 或唯一集成者独占；越界只报告不改；测试使用独立临时目录、端口等资源。
-4. **冻结后并行验证，按簇修复，全量复验**：修改冻结后并行开展审查、测试与对抗性验证，覆盖全部改动分支；缺陷按互不重叠的文件簇分派，同一文件只由一个修复者修改；修复后重跑受影响检查与最终全量集成验证，lead 审阅完整 diff 后交付。
+- **名额看实时，不看嗓门。** 发批前用 `list_agents({})` 看 `running` / `limit`；不同环境可能不同，别把 8 当宇宙常数。名额满了就留就绪队列，完成通知一来就补位；没工具、没权限、深度到顶或名额为 0，就 lead 自己上、尽量并行自己的工具调用——不假装已经派了千军万马。
+- **“无限预算”是态度，不是物理量。** 不因成本主动砍上下文、推理、反例或验证；但不会凭空生成上下文窗口、Token、API 配额。截断了就分段读、续读、保存原文定位并登记未覆盖；配额或权限卡住了就如实记录，不编。
+- **写域隔离是协议，不是魔法。** DSH 委派工具不接受 `cwd`，子级默认共享调用者工作区，也没有跨 agent 自动文件锁。隔离靠写者—路径映射、单写者纪律；环境允许时可提前准备独立目录/worktree 并写进简报，由集成者合并。
+- **验证不是走过场。** 修改冻结后，功能测试、回归、独立 diff 审查、对抗性边界验证一起上；缺陷按不重叠文件簇并发修，独立复验，最后在最终候选上全量回归，lead 亲自审完整 diff。未运行、被环境卡住或未覆盖的验收项，不许写成通过。
+- **它是技能，不是许愿机。** 技能只是给 agent 的指令，不改变 DSH 的并发容量、工具组合或权限。固定提速倍数和“必然全绿”这里都不卖。
 
-## 关键设计约定
+## ✅ 验收：技能醒没醒
 
-- **并发上限由运行时决定。** 技能要求先通过 `list_agents({})` 观察当前子代理树的真实容量（`running` / `limit`），再在可用槽位内把全部彼此独立且已就绪的工作单元一次派满；容量满了就排队，收到完成通知后立即补位。`running` 是实时观测值而非预留名额，若因并发竞争或配置变化被拒绝，未启动任务留队等待。不同环境可能不同（例如当前环境常见上限为 8），技能不会把数字写死，也不会为了“看起来更并行”而虚增 agent、人为串行或凑数。如果当前没有委派工具、因权限或委派深度不能委派，或可用容量为 0，则由主 agent 自己执行可推进的工作，并尽可能并行调用自身工具；不假装已经派出 worker。
-- **“无限预算”不是字面承诺。** 技能明确必要上下文是有限资源，不声称拥有无限上下文、token 或并发；它要求的是不因节省成本而省掉必要的背景、简报、阅读、推理与验证投入。它不创造更多并发槽位、窗口或权限，不绕过系统或用户的权限与指令，也不越过沙箱、审批、工具限制或模型硬限制（如上下文、并发与配额）。
-- **文件写入按独占写域隔离。** 派工时明确每个 worker 可写与只读的范围；同一文件同一时间只有一个写者，共享文件只归主 agent（lead）或唯一集成者修改。对写域之外的内容，worker 只报告、不直接改；需要改时通过主 agent 转交，或等当前写者释放后再改。这是任务分工与写权交接的约定，**不是运行时自动加锁或自动 worktree 隔离**，集成者仍须审查最终 diff。需要运行的测试、临时代码和产物使用独立的临时目录或端口等资源。
-- **验证与修复遵循单写者。** 修改冻结后，可以并行启动多个独立验证者做只读检查，或在隔离的临时目录与端口运行测试，覆盖全部改动、分支和边界。发现先由主 agent 去重，再按互不重叠的文件或根因分簇，每簇交给一个独占修复者；修复后独立复验，再由独立验证者（优先不是原修复者）在最终候选上重跑全量集成验证，lead 审阅完整 diff 并核对证据。未拿到通过证据的必需项必须如实报告为未验证、阻塞或残余风险，不能宣称完成。
-- **实际能力取决于运行环境。** 技能本身是给 agent 的指令，不改变 DSH 的并发容量、权限或工具组合；能创建多少 worker、能调用哪些工具取决于当前会话已配置的能力。子任务可能失败、取消或达到模型与轮次上限，仍要按证据验收；技能不代替审批，也不承诺固定的提速倍数或必然全部通过。
+1. 在 DSH 里输入 `/swarm-it ...`，或用 `skill` 工具加载 `swarm-it`：技能目录应该出现它，并返回 `SKILL.md` 正文；README 这个话痨不会被当成技能正文。
+2. 五个技能文件要在：`SKILL.md`、`README.md`、`references/worker-brief.md`、`references/coordination.md`、`references/verification.md`；仓库里另有 `LICENSE` 和 `.gitignore`。
+3. 入口必须在 `<技能根>/swarm-it/SKILL.md`，frontmatter 的 `name` 是 `swarm-it`，`description` 非空且不超过 500 字符。
+4. 扔一个能并行的只读审查任务试跑：看它是否先看 `list_agents` 容量、按写域分工、最后带证据回来，而不是开会开到一半说“看起来没问题”。
 
-## 验证是否可用
+## 🛑 什么时候别 Swarm
 
-1. **加载测试**：在 DSH 会话中触发或让 agent 加载 `swarm-it`（用户侧可输入 `/swarm-it 任务…`；模型侧加载工具使用技能名 `swarm-it`）。预期技能目录中能看到 `swarm-it`，加载后返回 `SKILL.md` 的正文并开始执行，而不是未知或不可用的 skill。技能正文来自 `SKILL.md`（上面的四项原则归纳自其中的执行要求）；`README.md` 不会被当作技能正文加载。
-2. **文件完整性**：确认五个技能文件齐全（仓库根还包含 `LICENSE` 与 `.gitignore`）：
-   - [ ] `SKILL.md`
-   - [ ] `README.md`
-   - [ ] `references/worker-brief.md`
-   - [ ] `references/coordination.md`
-   - [ ] `references/verification.md`
-3. **路径与元数据**：确认入口位于所配置技能根目录顶层的 `swarm-it/SKILL.md`，且 `SKILL.md` 的 frontmatter 中 `name` 为 `swarm-it`、`description` 非空且在 500 字符以内。
-4. **小任务试跑**：给一个可并行的小任务（例如并行只读审查两个独立模块），观察主 agent 是否先查看 `list_agents` 的容量、按可写边界派工并汇总带证据的结果。容量已满或任务较小时串行推进属于正常。
+- **单点小改、一句话问答、完全线性依赖**：拆开的成本比收益高，直接干。
+- **所有活都挤在同一个文件里**：画不出互不重叠的写域，强行并发只会互相踩脸。
+- **当前会话没子代理工具或权限**：技能会老实降级为 lead 自己上；真想看百团大战，先把能力和授权补齐。
 
-## 适用任务与边界
+## 📄 License
 
-**适合**
+[MIT License](LICENSE)。拿去用、拿去改、拿去喊 “Swarm it!”。记得别把锅甩给 README。
 
-- **编码**：可拆成独立模块或文件集的实现、重构、补测试、多缺陷排查与修复。
-- **审查**：按模块、文件集或风险维度（安全、并发、正确性、性能等）并行只读检查，再统一分级与复核。
-- **调研**：按子问题、方案或来源分头查证，最后去重、核对依据并综合。
+> 典故和语录来自社区流传版本，README 负责有梗，`SKILL.md` 负责真的有活；DSH 的硬限制不会因为多喊两声就消失。
 
-**不太适合**
+---
 
-- 单点小改、一句话问答，或步骤完全线性依赖的任务：拆分成本可能高于收益，直接做更快。
-- 写入高度集中在同一文件、无法划出独占写域的任务：强行并行只会制造冲突。
-- 当前会话没有可用的子代理工具或所需权限：技能会降级为单个 agent 自行执行，不能凭空创建 agent 或绕过授权；若需要真正的并行，应先补齐能力。
-
-## 许可证
-
-本项目采用 [MIT License](LICENSE) 开源。
-
-Swarm It！ 追求的是在给定约束下把有效的并行度用足，而不是“agent 越多越好”或保证某个速度提升。
+**Swarm It！** 的“暴力效率”止于真实边界：在给定约束内把有效的并行度用足、把验证做全。Swarm until there's no water left in the pond——只不过池塘有边界，证据要留在岸上。
