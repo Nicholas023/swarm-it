@@ -1,9 +1,11 @@
-<img width="500" height="500" alt="0e3aecb503a8426ce92dec5ff2f8fb67" src="https://github.com/user-attachments/assets/bbe8c85d-ba06-41a8-a67b-0fba850714af" />
 # Swarm It！🐝🔥
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Vibe](https://img.shields.io/badge/Vibe-xQc_Swarm_Mode-ff4500.svg)](#)
 [![Token Budget](https://img.shields.io/badge/Token_Budget-WHAT_IS_THAT%3F-brightgreen.svg)](#)
+
+<img width="500" height="500" alt="0e3aecb503a8426ce92dec5ff2f8fb67" src="https://github.com/user-attachments/assets/35e4b8b4-2bc1-4f09-8fe3-63a8229de696" />
+
 
 > 致敬人类历史上最伟大的第一性原理 Vibe Coding：**别问，给我 fucking swarm it。**
 
