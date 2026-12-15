@@ -1,3 +1,4 @@
+<img width="500" height="500" alt="0e3aecb503a8426ce92dec5ff2f8fb67" src="https://github.com/user-attachments/assets/bbe8c85d-ba06-41a8-a67b-0fba850714af" />
 # Swarm It！🐝🔥
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
